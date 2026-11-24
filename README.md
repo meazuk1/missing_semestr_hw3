@@ -1,20 +1,20 @@
 # ДЗ 3 — Docker
 
-Учебное приложение со счётчиком ([app/](app/), код не изменён) упаковано в Docker.
+Учебное приложение со счётчиком код не изменён) упаковано в Docker.
 Нужны только Docker с Compose и curl.
 
 ## Структура
 
 | Файл | Назначение |
 | --- | --- |
-| `Dockerfile` | Образ на `python:3.13-slim`, пользователь UID 10001, healthcheck на `/healthz` |
-| `.dockerignore` | В контекст сборки попадают только `app/app.py` и `app/requirements.txt` |
-| `compose.sqlite.yaml` | Уровень 6: одно приложение, SQLite в volume `sqlite-data` |
-| `compose.yaml` | Уровни 8–10: `app` + `redis`, volume `redis-data`, healthchecks, ограничения |
-| `.env.example` | Настраиваемые порт и приветствие |
-| `scripts/check.sh` | Уровень 10: автоматическая проверка восстановления |
-| `scripts/make_report.sh` | Прогоняет все проверки и собирает `REPORT.md` |
-| `REPORT.md`, `reports/` | Отчёт о проверках |
+| `Dockerfile` | Образ на `python:3.13-slim`, пользователь UID 10001, healthcheck на `/healthz` 
+| `.dockerignore` | В контекст сборки попадают только `app/app.py` и `app/requirements.txt` 
+| `compose.sqlite.yaml` | Уровень 6: одно приложение, SQLite в volume `sqlite-data` 
+| `compose.yaml` | Уровни 8–10: `app` + `redis`, volume `redis-data`, healthchecks, ограничения 
+| `.env.example` | Настраиваемые порт и приветствие 
+| `scripts/check.sh` | Уровень 10: автоматическая проверка восстановления 
+| `scripts/make_report.sh` | Прогоняет все проверки и собирает `REPORT.md` 
+| `REPORT.md`, `reports/` | Отчёт о проверках 
 
 ## Уровень 4 — один контейнер
 
@@ -27,7 +27,7 @@ docker logs hw3-l4
 docker rm -f hw3-l4
 ```
 
-## Уровень 6 — Compose и SQLite
+## Уровень 6  Compose и SQLite
 
 ```sh
 cp .env.example .env          # APP_PORT, APP_HOST, GREETING
