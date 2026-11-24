@@ -1,0 +1,4 @@
+# В образ попадают только app/app.py и app/requirements.txt
+*
+!app/app.py
+!app/requirements.txt

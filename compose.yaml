@@ -1,0 +1,48 @@
+# Уровни 8–10: приложение + Redis.
+# Запуск: docker compose up -d --build
+services:
+  app:
+    build: .
+    environment:
+      STORAGE: redis
+      REDIS_URL: redis://redis:6379/0   # имя сервиса, не localhost/IP
+      GREETING: ${GREETING:-Hello, Docker!}
+    ports:
+      # Наружу публикуется только порт приложения.
+      # APP_PORT=0 — Docker выберет свободный порт (используется в scripts/check.sh)
+      - "${APP_HOST:-127.0.0.1}:${APP_PORT:-8080}:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    # Ограничения уровня 10
+    user: "10001:10001"          # UID != 0
+    read_only: true              # корневая ФС только для чтения
+    tmpfs:
+      - /tmp                     # на случай, если библиотекам нужен временный каталог
+    mem_limit: 256m
+    cpus: 1.0
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    # AOF + RDB-снимки: данные пишутся на диск в /data
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--save", "60", "1"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+    # ports не указаны — Redis доступен только внутри сети Compose
+
+volumes:
+  redis-data:
