@@ -1,0 +1,168 @@
+
+########## запуск 1 ##########
+[16:51:14] [1-up] === Запуск тестового проекта hw3check-20261124165114-9015 ===
+ Image hw3check-20261124165114-9015-app Building 
+ Image hw3check-20261124165114-9015-app Built 
+ Network hw3check-20261124165114-9015_default Creating 
+ Volume hw3check-20261124165114-9015_redis-data Creating 
+ Volume hw3check-20261124165114-9015_redis-data Created 
+ Network hw3check-20261124165114-9015_default Created 
+ Container hw3check-20261124165114-9015-redis-1 Creating 
+ Container hw3check-20261124165114-9015-redis-1 Created 
+ Container hw3check-20261124165114-9015-app-1 Creating 
+ Container hw3check-20261124165114-9015-app-1 Created 
+ Container hw3check-20261124165114-9015-redis-1 Starting 
+ Container hw3check-20261124165114-9015-redis-1 Started 
+ Container hw3check-20261124165114-9015-redis-1 Waiting 
+ Container hw3check-20261124165114-9015-redis-1 Healthy 
+ Container hw3check-20261124165114-9015-app-1 Starting 
+ Container hw3check-20261124165114-9015-app-1 Started 
+ Container hw3check-20261124165114-9015-app-1 Waiting 
+ Container hw3check-20261124165114-9015-redis-1 Waiting 
+ Container hw3check-20261124165114-9015-redis-1 Healthy 
+ Container hw3check-20261124165114-9015-app-1 Healthy 
+[16:51:26] [1-up] готово: приложение готово (/readyz 200)
+[16:51:26] [2-counter] === Проверка счётчика: 0, затем 5 POST ===
+[16:51:26] [2-counter] GET / -> count=0 (ok)
+[16:51:26] [2-counter] POST /increment -> count=1 (ok)
+[16:51:27] [2-counter] POST /increment -> count=2 (ok)
+[16:51:27] [2-counter] POST /increment -> count=3 (ok)
+[16:51:27] [2-counter] POST /increment -> count=4 (ok)
+[16:51:27] [2-counter] POST /increment -> count=5 (ok)
+[16:51:27] [2-counter] GET / -> count=5 (ok)
+[16:51:27] [3-recreate-app] === Пересоздание контейнера app ===
+ Container hw3check-20261124165114-9015-app-1 Recreate 
+ Container hw3check-20261124165114-9015-app-1 Recreated 
+ Container hw3check-20261124165114-9015-app-1 Starting 
+ Container hw3check-20261124165114-9015-app-1 Started 
+ Container hw3check-20261124165114-9015-app-1 Waiting 
+ Container hw3check-20261124165114-9015-app-1 Healthy 
+[16:51:36] [3-recreate-app] app: f9ca768ed8f7 -> 502324aa76a0
+[16:51:36] [3-recreate-app] готово: приложение готово после пересоздания
+[16:51:36] [3-recreate-app] GET / -> count=5 (ok)
+[16:51:36] [4-redis-outage] === Остановка Redis ===
+ Container hw3check-20261124165114-9015-redis-1 Stopping 
+ Container hw3check-20261124165114-9015-redis-1 Stopped 
+[16:51:36] [4-redis-outage] GET /healthz -> HTTP 200 (ok)
+[16:51:36] [4-redis-outage] GET /readyz -> HTTP 503 (ok)
+[16:51:36] [4-redis-outage] POST /increment -> HTTP 503 (ok)
+[16:51:36] [4-redis-restore] === Запуск Redis без перезапуска app ===
+ Container hw3check-20261124165114-9015-redis-1 Starting 
+ Container hw3check-20261124165114-9015-redis-1 Started 
+[16:51:42] [4-redis-restore] готово: redis healthy
+[16:51:42] [4-redis-restore] готово: приложение снова готово
+[16:51:42] [4-redis-restore] GET / -> count=5 (ok)
+[16:51:42] [4-redis-restore] POST /increment -> count=6 (ok)
+[16:51:42] [5-backup] === Согласованная резервная копия данных Redis ===
+ Container hw3check-20261124165114-9015-app-1 Stopping 
+ Container hw3check-20261124165114-9015-app-1 Stopped 
+ Container hw3check-20261124165114-9015-redis-1 Stopping 
+ Container hw3check-20261124165114-9015-redis-1 Stopped 
+[16:51:46] [5-backup] бэкап: /Users/maksim11/missing_semestr_hw3/backups/hw3check-20261124165114-9015-redis-data.tar.gz (     485 байт)
+[16:51:46] [5-backup] содержимое:
+    drwxr-xr-x  0 redis  redis       0 Nov 24 16:51 ./
+    -rw-------  0 redis  redis     115 Nov 24 16:51 ./dump.rdb
+    drwx------  0 redis  redis       0 Nov 24 16:51 ./appendonlydir/
+    -rw-------  0 redis  redis     328 Nov 24 16:51 ./appendonlydir/appendonly.aof.1.incr.aof
+    -rw-------  0 redis  redis      89 Nov 24 16:51 ./appendonlydir/appendonly.aof.1.base.rdb
+    -rw-------  0 redis  redis      88 Nov 24 16:51 ./appendonlydir/appendonly.aof.manifest
+[16:51:46] [6-down] === docker compose down -v ===
+ Container hw3check-20261124165114-9015-app-1 Stopping 
+ Container hw3check-20261124165114-9015-app-1 Stopped 
+ Container hw3check-20261124165114-9015-app-1 Removing 
+ Container hw3check-20261124165114-9015-app-1 Removed 
+ Container hw3check-20261124165114-9015-redis-1 Stopping 
+ Container hw3check-20261124165114-9015-redis-1 Stopped 
+ Container hw3check-20261124165114-9015-redis-1 Removing 
+ Container hw3check-20261124165114-9015-redis-1 Removed 
+ Volume hw3check-20261124165114-9015_redis-data Removing 
+ Network hw3check-20261124165114-9015_default Removing 
+ Volume hw3check-20261124165114-9015_redis-data Removed 
+ Image hw3check-20261124165114-9015-app:latest Removing 
+ Image hw3check-20261124165114-9015-app:latest Removed 
+ Network hw3check-20261124165114-9015_default Removed 
+[16:51:46] [done] ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ: N=5, итоговый count=6, бэкап /Users/maksim11/missing_semestr_hw3/backups/hw3check-20261124165114-9015-redis-data.tar.gz
+
+########## запуск 2 ##########
+[16:51:46] [1-up] === Запуск тестового проекта hw3check-20261124165146-9374 ===
+ Image hw3check-20261124165146-9374-app Building 
+ Image hw3check-20261124165146-9374-app Built 
+ Network hw3check-20261124165146-9374_default Creating 
+ Volume hw3check-20261124165146-9374_redis-data Creating 
+ Volume hw3check-20261124165146-9374_redis-data Created 
+ Network hw3check-20261124165146-9374_default Created 
+ Container hw3check-20261124165146-9374-redis-1 Creating 
+ Container hw3check-20261124165146-9374-redis-1 Created 
+ Container hw3check-20261124165146-9374-app-1 Creating 
+ Container hw3check-20261124165146-9374-app-1 Created 
+ Container hw3check-20261124165146-9374-redis-1 Starting 
+ Container hw3check-20261124165146-9374-redis-1 Started 
+ Container hw3check-20261124165146-9374-redis-1 Waiting 
+ Container hw3check-20261124165146-9374-redis-1 Healthy 
+ Container hw3check-20261124165146-9374-app-1 Starting 
+ Container hw3check-20261124165146-9374-app-1 Started 
+ Container hw3check-20261124165146-9374-redis-1 Waiting 
+ Container hw3check-20261124165146-9374-app-1 Waiting 
+ Container hw3check-20261124165146-9374-redis-1 Healthy 
+ Container hw3check-20261124165146-9374-app-1 Healthy 
+[16:51:58] [1-up] готово: приложение готово (/readyz 200)
+[16:51:58] [2-counter] === Проверка счётчика: 0, затем 5 POST ===
+[16:51:58] [2-counter] GET / -> count=0 (ok)
+[16:51:58] [2-counter] POST /increment -> count=1 (ok)
+[16:51:58] [2-counter] POST /increment -> count=2 (ok)
+[16:51:58] [2-counter] POST /increment -> count=3 (ok)
+[16:51:58] [2-counter] POST /increment -> count=4 (ok)
+[16:51:58] [2-counter] POST /increment -> count=5 (ok)
+[16:51:58] [2-counter] GET / -> count=5 (ok)
+[16:51:58] [3-recreate-app] === Пересоздание контейнера app ===
+ Container hw3check-20261124165146-9374-app-1 Recreate 
+ Container hw3check-20261124165146-9374-app-1 Recreated 
+ Container hw3check-20261124165146-9374-app-1 Starting 
+ Container hw3check-20261124165146-9374-app-1 Started 
+ Container hw3check-20261124165146-9374-app-1 Waiting 
+ Container hw3check-20261124165146-9374-app-1 Healthy 
+[16:52:07] [3-recreate-app] app: a4137c4c0ca8 -> 03fd73e52334
+[16:52:07] [3-recreate-app] готово: приложение готово после пересоздания
+[16:52:07] [3-recreate-app] GET / -> count=5 (ok)
+[16:52:07] [4-redis-outage] === Остановка Redis ===
+ Container hw3check-20261124165146-9374-redis-1 Stopping 
+ Container hw3check-20261124165146-9374-redis-1 Stopped 
+[16:52:08] [4-redis-outage] GET /healthz -> HTTP 200 (ok)
+[16:52:08] [4-redis-outage] GET /readyz -> HTTP 503 (ok)
+[16:52:08] [4-redis-outage] POST /increment -> HTTP 503 (ok)
+[16:52:08] [4-redis-restore] === Запуск Redis без перезапуска app ===
+ Container hw3check-20261124165146-9374-redis-1 Starting 
+ Container hw3check-20261124165146-9374-redis-1 Started 
+[16:52:13] [4-redis-restore] готово: redis healthy
+[16:52:14] [4-redis-restore] готово: приложение снова готово
+[16:52:14] [4-redis-restore] GET / -> count=5 (ok)
+[16:52:14] [4-redis-restore] POST /increment -> count=6 (ok)
+[16:52:14] [5-backup] === Согласованная резервная копия данных Redis ===
+ Container hw3check-20261124165146-9374-app-1 Stopping 
+ Container hw3check-20261124165146-9374-app-1 Stopped 
+ Container hw3check-20261124165146-9374-redis-1 Stopping 
+ Container hw3check-20261124165146-9374-redis-1 Stopped 
+[16:52:17] [5-backup] бэкап: /Users/maksim11/missing_semestr_hw3/backups/hw3check-20261124165146-9374-redis-data.tar.gz (     489 байт)
+[16:52:17] [5-backup] содержимое:
+    drwxr-xr-x  0 redis  redis       0 Nov 24 16:52 ./
+    -rw-------  0 redis  redis     115 Nov 24 16:52 ./dump.rdb
+    drwx------  0 redis  redis       0 Nov 24 16:51 ./appendonlydir/
+    -rw-------  0 redis  redis     328 Nov 24 16:52 ./appendonlydir/appendonly.aof.1.incr.aof
+    -rw-------  0 redis  redis      89 Nov 24 16:51 ./appendonlydir/appendonly.aof.1.base.rdb
+    -rw-------  0 redis  redis      88 Nov 24 16:51 ./appendonlydir/appendonly.aof.manifest
+[16:52:17] [6-down] === docker compose down -v ===
+ Container hw3check-20261124165146-9374-app-1 Stopping 
+ Container hw3check-20261124165146-9374-app-1 Stopped 
+ Container hw3check-20261124165146-9374-app-1 Removing 
+ Container hw3check-20261124165146-9374-app-1 Removed 
+ Container hw3check-20261124165146-9374-redis-1 Stopping 
+ Container hw3check-20261124165146-9374-redis-1 Stopped 
+ Container hw3check-20261124165146-9374-redis-1 Removing 
+ Container hw3check-20261124165146-9374-redis-1 Removed 
+ Volume hw3check-20261124165146-9374_redis-data Removing 
+ Network hw3check-20261124165146-9374_default Removing 
+ Volume hw3check-20261124165146-9374_redis-data Removed 
+ Image hw3check-20261124165146-9374-app:latest Removing 
+ Image hw3check-20261124165146-9374-app:latest Removed 
+ Network hw3check-20261124165146-9374_default Removed 
+[16:52:17] [done] ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ: N=5, итоговый count=6, бэкап /Users/maksim11/missing_semestr_hw3/backups/hw3check-20261124165146-9374-redis-data.tar.gz

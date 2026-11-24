@@ -1,0 +1,355 @@
+
+$ docker compose -p hw3 up -d --build --wait
+ Image redis:7.4-alpine Pulling 
+ 16cda2556898 Pulling fs layer 0B
+ 8fe75981dbac Pulling fs layer 0B
+ e8978eba2bb2 Pulling fs layer 0B
+ fea5b91588ca Pulling fs layer 0B
+ 54abef31ddd9 Pulling fs layer 0B
+ fb602ba0b128 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 4f4fb700ef54 Download complete 0B
+ 16cda2556898 Download complete 0B
+ 8fe75981dbac Download complete 0B
+ e8978eba2bb2 Download complete 0B
+ fb602ba0b128 Download complete 0B
+ a99ab7f50347 Download complete 0B
+ 54abef31ddd9 Downloading 1.049MB
+ 54abef31ddd9 Downloading 1.049MB
+ 54abef31ddd9 Downloading 1.049MB
+ 54abef31ddd9 Downloading 2.097MB
+ 54abef31ddd9 Downloading 2.097MB
+ 54abef31ddd9 Downloading 2.097MB
+ 54abef31ddd9 Downloading 3.146MB
+ 54abef31ddd9 Downloading 3.146MB
+ 54abef31ddd9 Downloading 3.146MB
+ 54abef31ddd9 Downloading 3.146MB
+ 54abef31ddd9 Downloading 3.146MB
+ 54abef31ddd9 Downloading 4.194MB
+ 4704a97c8705 Download complete 0B
+ 54abef31ddd9 Downloading 4.194MB
+ 54abef31ddd9 Downloading 4.194MB
+ 54abef31ddd9 Downloading 5.243MB
+ 54abef31ddd9 Downloading 5.243MB
+ 54abef31ddd9 Downloading 5.243MB
+ 54abef31ddd9 Downloading 5.243MB
+ 54abef31ddd9 Downloading 6.291MB
+ 54abef31ddd9 Downloading 6.291MB
+ 54abef31ddd9 Downloading 6.291MB
+ 54abef31ddd9 Downloading 7.34MB
+ 54abef31ddd9 Downloading 7.34MB
+ 54abef31ddd9 Downloading 7.34MB
+ 54abef31ddd9 Downloading 7.34MB
+ 54abef31ddd9 Downloading 7.34MB
+ 54abef31ddd9 Downloading 8.389MB
+ 54abef31ddd9 Downloading 8.389MB
+ 54abef31ddd9 Downloading 8.389MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 9.437MB
+ 54abef31ddd9 Downloading 10.49MB
+ 54abef31ddd9 Downloading 10.49MB
+ 54abef31ddd9 Downloading 11.53MB
+ 54abef31ddd9 Downloading 11.53MB
+ 54abef31ddd9 Downloading 11.53MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ 54abef31ddd9 Downloading 11.53MB
+ 54abef31ddd9 Downloading 11.53MB
+ fea5b91588ca Downloading 1.049MB
+ 54abef31ddd9 Downloading 11.53MB
+ fea5b91588ca Downloading 1.049MB
+ 54abef31ddd9 Download complete 0B
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 1.049MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 2.097MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Downloading 3.146MB
+ fea5b91588ca Download complete 0B
+ fea5b91588ca Extracting 1B
+ fea5b91588ca Extracting 1B
+ 8fe75981dbac Extracting 1B
+ fb602ba0b128 Pull complete 0B
+ fea5b91588ca Pull complete 0B
+ 8fe75981dbac Pull complete 0B
+ 54abef31ddd9 Extracting 1B
+ 54abef31ddd9 Pull complete 0B
+ 4f4fb700ef54 Pull complete 0B
+ 16cda2556898 Pull complete 0B
+ e8978eba2bb2 Pull complete 0B
+ Image redis:7.4-alpine Pulled 
+ Image hw3-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 502B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.11kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.9s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 157B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:1b5c0692836eae9b028cc352d7146872f36939aa1fb0de24d3ef6df307b956c9
+#5 resolve docker.io/library/python:3.13-slim@sha256:1b5c0692836eae9b028cc352d7146872f36939aa1fb0de24d3ef6df307b956c9 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 94B done
+#6 DONE 0.0s
+
+#7 [4/6] RUN pip install -r requirements.txt
+#7 CACHED
+
+#8 [5/6] COPY app/app.py .
+#8 CACHED
+
+#9 [2/6] WORKDIR /app
+#9 CACHED
+
+#10 [3/6] COPY app/requirements.txt .
+#10 CACHED
+
+#11 [6/6] RUN groupadd --system --gid 10001 app     && useradd --system --uid 10001 --gid app --no-create-home app     && mkdir -p /data     && chown app:app /data
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:c74d4bb28629f5ebcea5c4cb6740b0925c48d7d41541f68189cd58c2694598e2 done
+#12 exporting config sha256:f16726fa6f6ab09189600917dcc70aa2d97cb23ceaaa4b451506b76cac332ce2 done
+#12 exporting attestation manifest sha256:2f8ad5123be6d7451b0b410c5b1469bf08dcd41076f6d31d2c7f46e0718bc096 done
+#12 exporting manifest list sha256:46963f433a9271a189520d8890d9e93d1d4f4c07a0f0876f08f4e3b6e19b2a9a done
+#12 naming to docker.io/library/hw3-app:latest done
+#12 unpacking to docker.io/library/hw3-app:latest done
+#12 DONE 0.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image hw3-app Built 
+ Network hw3_default Creating 
+ Volume hw3_redis-data Creating 
+ Volume hw3_redis-data Created 
+ Network hw3_default Created 
+ Container hw3-redis-1 Creating 
+ Container hw3-redis-1 Created 
+ Container hw3-app-1 Creating 
+ Container hw3-app-1 Created 
+ Container hw3-redis-1 Starting 
+ Container hw3-redis-1 Started 
+ Container hw3-redis-1 Waiting 
+ Container hw3-redis-1 Healthy 
+ Container hw3-app-1 Starting 
+ Container hw3-app-1 Started 
+ Container hw3-redis-1 Waiting 
+ Container hw3-app-1 Waiting 
+ Container hw3-redis-1 Healthy 
+ Container hw3-app-1 Healthy 
+
+$ docker compose -p hw3 ps
+NAME          IMAGE              COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+hw3-app-1     hw3-app            "python app.py"          app       11 seconds ago   Up 5 seconds (healthy)    127.0.0.1:8080->8000/tcp
+hw3-redis-1   redis:7.4-alpine   "docker-entrypoint.s…"   redis     11 seconds ago   Up 10 seconds (healthy)   6379/tcp
+
+$ curl -sS -X GET http://127.0.0.1:8080/
+{"greeting": "Hello from Compose!", "count": 0, "hostname": "2b5621bc40da", "storage": "redis"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 1, "hostname": "2b5621bc40da", "storage": "redis"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 2, "hostname": "2b5621bc40da", "storage": "redis"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 3, "hostname": "2b5621bc40da", "storage": "redis"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 4, "hostname": "2b5621bc40da", "storage": "redis"}
+-> HTTP 200
+
+# N = 4
+
+$ docker compose -p hw3 down
+ Container hw3-app-1 Stopping 
+ Container hw3-app-1 Stopped 
+ Container hw3-app-1 Removing 
+ Container hw3-app-1 Removed 
+ Container hw3-redis-1 Stopping 
+ Container hw3-redis-1 Stopped 
+ Container hw3-redis-1 Removing 
+ Container hw3-redis-1 Removed 
+ Network hw3_default Removing 
+ Network hw3_default Removed 
+
+$ docker compose -p hw3 up -d --wait
+ Network hw3_default Creating 
+ Network hw3_default Created 
+ Container hw3-redis-1 Creating 
+ Container hw3-redis-1 Created 
+ Container hw3-app-1 Creating 
+ Container hw3-app-1 Created 
+ Container hw3-redis-1 Starting 
+ Container hw3-redis-1 Started 
+ Container hw3-redis-1 Waiting 
+ Container hw3-redis-1 Healthy 
+ Container hw3-app-1 Starting 
+ Container hw3-app-1 Started 
+ Container hw3-app-1 Waiting 
+ Container hw3-redis-1 Waiting 
+ Container hw3-redis-1 Healthy 
+ Container hw3-app-1 Healthy 
+
+$ curl -sS -X GET http://127.0.0.1:8080/
+{"greeting": "Hello from Compose!", "count": 4, "hostname": "f22be9ea25d0", "storage": "redis"}
+-> HTTP 200
+
+$ docker compose -p hw3 stop redis
+ Container hw3-redis-1 Stopping 
+ Container hw3-redis-1 Stopped 
+
+$ curl -sS -X GET http://127.0.0.1:8080/healthz
+{"status": "alive"}
+-> HTTP 200
+
+$ curl -sS -X GET http://127.0.0.1:8080/readyz
+{"error": "storage_unavailable"}
+-> HTTP 503
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"error": "storage_unavailable"}
+-> HTTP 503
+
+$ curl -sS -X GET http://127.0.0.1:8080/
+{"error": "storage_unavailable"}
+-> HTTP 503
+
+# app StartedAt до: 2026-11-24T13:50:57.939742714Z
+
+$ docker compose -p hw3 start redis
+ Container hw3-redis-1 Starting 
+ Container hw3-redis-1 Started 
+
+$ docker compose -p hw3 up -d --wait --no-recreate
+ Container hw3-redis-1 Running 
+ Container hw3-app-1 Running 
+ Container hw3-redis-1 Waiting 
+ Container hw3-redis-1 Healthy 
+ Container hw3-redis-1 Waiting 
+ Container hw3-app-1 Waiting 
+ Container hw3-redis-1 Healthy 
+ Container hw3-app-1 Healthy 
+
+# app StartedAt после: 2026-11-24T13:50:57.939742714Z
+
+$ curl -sS -X GET http://127.0.0.1:8080/readyz
+{"status": "ready", "storage": "redis"}
+-> HTTP 200
+
+$ curl -sS -X GET http://127.0.0.1:8080/
+{"greeting": "Hello from Compose!", "count": 4, "hostname": "f22be9ea25d0", "storage": "redis"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 5, "hostname": "f22be9ea25d0", "storage": "redis"}
+-> HTTP 200
+
+# --- ограничения уровня 10 ---
+
+$ docker compose -p hw3 exec -T app id
+uid=10001(app) gid=10001(app) groups=10001(app)
+
+$ docker inspect -f ReadonlyRootfs={{.HostConfig.ReadonlyRootfs}} Memory={{.HostConfig.Memory}} NanoCpus={{.HostConfig.NanoCpus}} User={{.Config.User}} f22be9ea25d095548dc2b96631332c4406649f16c2c0dd4f986f5e75280ffc81
+ReadonlyRootfs=true Memory=268435456 NanoCpus=1000000000 User=10001:10001
+
+$ docker compose -p hw3 exec -T app sh -c touch /app/x 2>&1 || true
+touch: cannot touch '/app/x': Read-only file system
+
+$ docker inspect -f {{json .NetworkSettings.Ports}} d346a53ded359d7fcb33fe2d66de5bcaed141802a688a9c457b9aa37e07206eb
+{"6379/tcp":null}
+
+$ docker compose -p hw3 logs app
+app-1  | 2026-11-24 13:50:58,186 listening port=8000 storage=redis
+app-1  | 2026-11-24 13:51:03,076 http 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:51:03,529 http 172.18.0.1 "GET / HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:51:03,738 http 172.18.0.1 "GET /healthz HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:51:03,921 storage_unavailable: ConnectionError
+app-1  | 2026-11-24 13:51:03,921 http 172.18.0.1 "GET /readyz HTTP/1.1" 503 -
+app-1  | 2026-11-24 13:51:03,940 storage_unavailable: ConnectionError
+app-1  | 2026-11-24 13:51:03,941 http 172.18.0.1 "POST /increment HTTP/1.1" 503 -
+app-1  | 2026-11-24 13:51:03,958 storage_unavailable: ConnectionError
+app-1  | 2026-11-24 13:51:03,958 http 172.18.0.1 "GET / HTTP/1.1" 503 -
+app-1  | 2026-11-24 13:51:08,219 http 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:51:09,819 http 172.18.0.1 "GET /readyz HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:51:09,833 http 172.18.0.1 "GET / HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:51:09,845 http 172.18.0.1 "POST /increment HTTP/1.1" 200 -
+
+$ docker compose -p hw3 down -v
+ Container hw3-app-1 Stopping 
+ Container hw3-app-1 Stopped 
+ Container hw3-app-1 Removing 
+ Container hw3-app-1 Removed 
+ Container hw3-redis-1 Stopping 
+ Container hw3-redis-1 Stopped 
+ Container hw3-redis-1 Removing 
+ Container hw3-redis-1 Removed 
+ Volume hw3_redis-data Removing 
+ Network hw3_default Removing 
+ Volume hw3_redis-data Removed 
+ Network hw3_default Removed 

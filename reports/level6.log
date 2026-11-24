@@ -1,0 +1,140 @@
+
+$ cp .env.example .env
+
+$ cat .env
+# Скопируйте в .env и поменяйте при необходимости: cp .env.example .env
+# Порт на компьютере, на котором доступно приложение
+APP_PORT=8080
+# Адрес, на котором публикуется порт (127.0.0.1 — только локально)
+APP_HOST=127.0.0.1
+# Текст поля greeting
+GREETING=Hello from Compose!
+
+$ docker compose -f compose.sqlite.yaml up -d --build --wait
+ Image hw3-app:latest Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 516B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.11kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13-slim
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 157B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.13-slim@sha256:1b5c0692836eae9b028cc352d7146872f36939aa1fb0de24d3ef6df307b956c9
+#5 resolve docker.io/library/python:3.13-slim@sha256:1b5c0692836eae9b028cc352d7146872f36939aa1fb0de24d3ef6df307b956c9 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 94B done
+#6 DONE 0.0s
+
+#7 [5/6] COPY app/app.py .
+#7 CACHED
+
+#8 [2/6] WORKDIR /app
+#8 CACHED
+
+#9 [4/6] RUN pip install -r requirements.txt
+#9 CACHED
+
+#10 [3/6] COPY app/requirements.txt .
+#10 CACHED
+
+#11 [6/6] RUN groupadd --system --gid 10001 app     && useradd --system --uid 10001 --gid app --no-create-home app     && mkdir -p /data     && chown app:app /data
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:24c7b9e1f9de535e980a9ce40857fc13c6a252ee996800b386a6898b8c8893cb done
+#12 exporting config sha256:4fe4ed87520dff7c62d7dea634ea654f83172f948887bfe02968976024a684a3 done
+#12 exporting attestation manifest sha256:83d67308cf59f5a47aa31dcd2365af3876600f8e0737bdd31596a07f757f41c3 done
+#12 exporting manifest list sha256:16a15bfac4dab762584b6a05bcdb0d2ff5d76b61bef9e6e6ff62a5cb8e6095c8 done
+#12 naming to docker.io/library/hw3-app:latest done
+#12 unpacking to docker.io/library/hw3-app:latest done
+#12 DONE 0.0s
+
+#13 resolving provenance for metadata file
+#13 DONE 0.0s
+ Image hw3-app:latest Built 
+ Network hw3-sqlite_default Creating 
+ Volume hw3-sqlite_sqlite-data Creating 
+ Volume hw3-sqlite_sqlite-data Created 
+ Network hw3-sqlite_default Created 
+ Container hw3-sqlite-app-1 Creating 
+ Container hw3-sqlite-app-1 Created 
+ Container hw3-sqlite-app-1 Starting 
+ Container hw3-sqlite-app-1 Started 
+ Container hw3-sqlite-app-1 Waiting 
+ Container hw3-sqlite-app-1 Healthy 
+
+$ curl -sS -X GET http://127.0.0.1:8080/
+{"greeting": "Hello from Compose!", "count": 0, "hostname": "6c1ca45a6e59", "storage": "sqlite"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 1, "hostname": "6c1ca45a6e59", "storage": "sqlite"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 2, "hostname": "6c1ca45a6e59", "storage": "sqlite"}
+-> HTTP 200
+
+$ curl -sS -X POST http://127.0.0.1:8080/increment
+{"greeting": "Hello from Compose!", "count": 3, "hostname": "6c1ca45a6e59", "storage": "sqlite"}
+-> HTTP 200
+
+$ docker compose -f compose.sqlite.yaml ps
+NAME               IMAGE            COMMAND           SERVICE   CREATED         STATUS                   PORTS
+hw3-sqlite-app-1   hw3-app:latest   "python app.py"   app       6 seconds ago   Up 5 seconds (healthy)   127.0.0.1:8080->8000/tcp
+
+# id контейнера до: 6c1ca45a6e59e1aaf1c51d5a6c8fd56a2b22688f96cee34e6fe18cc8523fcb29
+
+$ docker compose -f compose.sqlite.yaml down
+ Container hw3-sqlite-app-1 Stopping 
+ Container hw3-sqlite-app-1 Stopped 
+ Container hw3-sqlite-app-1 Removing 
+ Container hw3-sqlite-app-1 Removed 
+ Network hw3-sqlite_default Removing 
+ Network hw3-sqlite_default Removed 
+
+$ docker volume ls --filter name=hw3-sqlite
+DRIVER    VOLUME NAME
+local     hw3-sqlite_sqlite-data
+
+$ docker compose -f compose.sqlite.yaml up -d --wait
+ Network hw3-sqlite_default Creating 
+ Network hw3-sqlite_default Created 
+ Container hw3-sqlite-app-1 Creating 
+ Container hw3-sqlite-app-1 Created 
+ Container hw3-sqlite-app-1 Starting 
+ Container hw3-sqlite-app-1 Started 
+ Container hw3-sqlite-app-1 Waiting 
+ Container hw3-sqlite-app-1 Healthy 
+
+# id контейнера после: 4b023916a700a1fb9a0b1239a8f9afb4e3a234b2a4f39b2c537b11cca3ffed53
+
+$ curl -sS -X GET http://127.0.0.1:8080/
+{"greeting": "Hello from Compose!", "count": 3, "hostname": "4b023916a700", "storage": "sqlite"}
+-> HTTP 200
+
+$ docker compose -f compose.sqlite.yaml logs app
+app-1  | 2026-11-24 13:50:12,640 listening port=8000 storage=sqlite
+app-1  | 2026-11-24 13:50:17,628 http 127.0.0.1 "GET /healthz HTTP/1.1" 200 -
+app-1  | 2026-11-24 13:50:18,129 http 172.18.0.1 "GET / HTTP/1.1" 200 -
+
+$ docker compose -f compose.sqlite.yaml down -v
+ Container hw3-sqlite-app-1 Stopping 
+ Container hw3-sqlite-app-1 Stopped 
+ Container hw3-sqlite-app-1 Removing 
+ Container hw3-sqlite-app-1 Removed 
+ Volume hw3-sqlite_sqlite-data Removing 
+ Network hw3-sqlite_default Removing 
+ Volume hw3-sqlite_sqlite-data Removed 
+ Network hw3-sqlite_default Removed 
